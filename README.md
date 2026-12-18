@@ -1,7 +1,16 @@
 # 🌍 All Radios in the World
 
-Rádios do mundo inteiro num globo 3D que gira: arraste para girar, clique num
-país e ouça as rádios daquela região. Grátis, sem cadastro, sem chave de API.
+[![Ao vivo](https://img.shields.io/badge/ao%20vivo-allradius.netlify.app-111111?style=flat&logo=netlify)](https://allradius.netlify.app/)
+[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-deploy-111111?style=flat&logo=github)](https://github.com/SEU-USUARIO/all-radios-in-the-world)
+[![Dados](https://img.shields.io/badge/dados-Radio%20Browser%20CC0-2b2b2b?style=flat)](https://www.radio-browser.info/)
+
+**▶ Ao vivo:** https://allradius.netlify.app/ ·
+**💻 Código-fonte:** https://github.com/SEU-USUARIO/all-radios-in-the-world
+> Troca `SEU-USUARIO` pelo teu username real do GitHub (está em todo o repo).
+
+Mapa escuro principal a girar como um globo (e globo 3D alternativo): arraste
+para girar, clique num país e ouça as rádios das cidades dele — **68 mil
+estações de 234 países**, grátis, sem cadastro, em 12 línguas.
 
 ## Como rodar
 
@@ -105,7 +114,8 @@ Projeto estático, sem build — `netlify.toml` e `vercel.json` incluídos.
 
 **Já publicado (grátis, sem conta):**
 
-- Público: https://sore-hero-5ikgn.ship.place/ (ship.page anónimo;
+- Público principal: https://allradius.netlify.app/ (Netlify grátis)
+- Backup temporário: https://sore-hero-5ikgn.ship.place/ (ship.page anónimo;
   expira em 2026-12-24 — abrir o claim_url da publicação para guardar
   numa conta grátis por 30 dias, ou republicar)
 - Local: http://allradios.localhost:8940 (`*.localhost` resolve para
