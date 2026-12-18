@@ -39,4 +39,4 @@ Open the link, spin the map, click a country and press play.
 
 What country is your favorite radio from? Go find it. 🎧
 
-💻 Open source on GitHub: https://github.com/SEU-USUARIO/all-radios-in-the-world
+💻 Open source on GitHub: https://github.com/D4RTarch/all-radios-in-the-world

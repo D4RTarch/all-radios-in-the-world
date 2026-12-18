@@ -1,6 +1,6 @@
 # Textos para o repositório do GitHub
 
-> Troca `SEU-USUARIO` pelo teu username real (está em todo o repo: README,
+> Troca `D4RTarch` pelo teu username real (está em todo o repo: README,
 > rodapé do site e anúncio do Discord).
 
 ## About — descrição curta (campo "About" à direita do repo)
@@ -33,8 +33,8 @@ allradius.netlify.app
 ```bash
 # 1) criar repo PÚBLICO vazio em github.com com o nome: all-radios-in-the-world
 # 2) ligar e enviar:
-git remote add origin https://github.com/SEU-USUARIO/all-radios-in-the-world.git
+git remote add origin https://github.com/D4RTarch/all-radios-in-the-world.git
 git push -u origin main
 # 3) Settings → Pages → Source: GitHub Actions (deploy automático no push)
-# Fica em: https://SEU-USUARIO.github.io/all-radios-in-the-world/
+# Fica em: https://D4RTarch.github.io/all-radios-in-the-world/
 ```

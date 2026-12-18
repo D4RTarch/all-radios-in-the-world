@@ -1,12 +1,12 @@
 # 🌍 All Radios in the World
 
 [![Ao vivo](https://img.shields.io/badge/ao%20vivo-allradius.netlify.app-111111?style=flat&logo=netlify)](https://allradius.netlify.app/)
-[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-deploy-111111?style=flat&logo=github)](https://github.com/SEU-USUARIO/all-radios-in-the-world)
+[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-deploy-111111?style=flat&logo=github)](https://github.com/D4RTarch/all-radios-in-the-world)
 [![Dados](https://img.shields.io/badge/dados-Radio%20Browser%20CC0-2b2b2b?style=flat)](https://www.radio-browser.info/)
 
 **▶ Ao vivo:** https://allradius.netlify.app/ ·
-**💻 Código-fonte:** https://github.com/SEU-USUARIO/all-radios-in-the-world
-> Troca `SEU-USUARIO` pelo teu username real do GitHub (está em todo o repo).
+**💻 Código-fonte:** https://github.com/D4RTarch/all-radios-in-the-world
+> Troca `D4RTarch` pelo teu username real do GitHub (está em todo o repo).
 
 Mapa escuro principal a girar como um globo (e globo 3D alternativo): arraste
 para girar, clique num país e ouça as rádios das cidades dele — **68 mil
