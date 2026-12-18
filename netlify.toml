@@ -1,0 +1,9 @@
+# Deploy estatico gratuito: arrastar esta pasta em https://app.netlify.com/drop
+# ou ligar um repo Git. Publica a raiz do projeto tal como esta.
+[build]
+  publish = "."
+
+[[headers]]
+  for = "/data/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"

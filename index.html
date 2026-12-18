@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>All Radios in the World — todas as rádios, todos os países</title>
+  <meta name="description" content="Gire o globo, escolha um país e ouça rádios do mundo todo. Grátis, sem cadastro." />
+  <link rel="icon" type="image/svg+xml" href="logo-pin.svg" />
+  <link rel="apple-touch-icon" href="logo-pin.svg" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#0a0a09" />
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.css" />
+  <script src="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.js"></script>
+  <link rel="stylesheet" href="css/styles.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-icon"><img class="brand-logo" src="logo-pin.svg" alt="All Radios in the World" /></span>
+      <div>
+        <h1>All Radios in the World</h1>
+        <p data-i18n="subtitle">todas as rádios, todos os países, num globo que gira</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <label class="lang-picker">
+        <span class="sr-only">Idioma / Language</span>
+        <select id="lang-select" aria-label="Idioma / Language">
+          <option value="pt">Português</option>
+          <option value="en">English</option>
+          <option value="es">Español</option>
+          <option value="fr">Français</option>
+          <option value="de">Deutsch</option>
+          <option value="it">Italiano</option>
+          <option value="ar">العربية</option>
+          <option value="hi">हिन्दी</option>
+          <option value="zh">中文</option>
+          <option value="ja">日本語</option>
+          <option value="ru">Русский</option>
+          <option value="id">Bahasa Indonesia</option>
+        </select>
+      </label>
+      <span id="stations-total" class="total-badge" title="Estações no catálogo">… estações</span>
+      <span id="visit-count-badge" class="total-badge" title="Pessoas que já entraram no site (contador real)"><span data-i18n="visits">visitas:</span> <span id="visit-count">···</span></span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="globe-pane" aria-label="Globo interativo">
+      <div id="globe-wrap" class="globe-wrap">
+        <canvas id="globe-canvas" aria-label="Globo terrestre giratório. Arraste para girar, role para aproximar, clique num marcador para ouvir as rádios daquele país."></canvas>
+        <div id="globe-loading" class="globe-overlay">Carregando o planeta…</div>
+        <div id="globe-country-label" class="globe-country-label" hidden>
+          <strong id="globe-country-name"></strong>
+          <span id="globe-country-count"></span>
+        </div>
+        <div id="globe-tooltip" class="globe-tooltip" hidden>
+          <strong id="globe-tooltip-name"></strong>
+          <span id="globe-tooltip-meta"></span>
+        </div>
+        <div class="globe-tools">
+          <button id="map-toggle" class="globe-toggle" type="button" title="Abrir o mapa 2D deste país (estilo Google Maps)">Mapa</button>
+          <button id="borders-toggle" class="globe-toggle active" type="button" aria-pressed="true" title="Mostrar/ocultar fronteiras e nomes dos países">Países</button>
+        </div>
+        <div id="country-map" class="country-map" hidden>
+          <div id="leaflet-map"></div>
+          <button id="map-rotate" class="map-rotate active" type="button" aria-pressed="true" title="Girar o mapa como um globo (no modo mundo)">A girar</button>
+          <button id="map-close" class="map-close" type="button" data-i18n="backToGlobe">✕ Voltar ao globo</button>
+          <div id="map-legend" class="map-legend">● países — clica num país para ver as rádios das suas cidades · mapa OpenFreeMap © OSM</div>
+        </div>
+        <div id="station-legend" class="station-legend" hidden>
+          <span class="station-dot" aria-hidden="true"></span>
+          rádios nas localidades deste país <em>(posição aproximada — a fonte não publica morada das rádios)</em>
+        </div>
+        <p class="globe-hint" data-i18n="globeHint">arraste para girar · role para zoom · clique num país</p>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="Estações">
+      <form id="filters" class="filters">
+        <label class="filter grow">
+          <span data-i18n="searchLabel">Buscar</span>
+          <input id="f-name" type="search" placeholder="nome da rádio…" data-i18n-ph="searchPlaceholder" autocomplete="off" />
+        </label>
+        <label class="filter">
+          <span data-i18n="countryLabel">País</span>
+          <select id="f-country"><option value="" data-i18n="anyOption">Todos</option></select>
+        </label>
+        <label class="filter">
+          <span data-i18n="languageLabel">Idioma</span>
+          <select id="f-language"><option value="" data-i18n="anyOption">Todos</option></select>
+        </label>
+        <label class="filter">
+          <span data-i18n="tagLabel">Estilo (tag)</span>
+          <select id="f-tag"><option value="" data-i18n="anyOption">Todos</option></select>
+        </label>
+        <label class="filter">
+          <span data-i18n="formatLabel">Formato</span>
+          <select id="f-codec">
+            <option value="" data-i18n="anyOption">Todos</option>
+            <option>MP3</option><option>AAC</option><option>OGG</option>
+          </select>
+        </label>
+        <label class="filter">
+          <span data-i18n="bitrateLabel">Bitrate mín.</span>
+          <select id="f-bitrate">
+            <option value="0" data-i18n="anyBitrate">Qualquer</option>
+            <option value="64">64 kbps+</option>
+            <option value="128">128 kbps+</option>
+            <option value="192">192 kbps+</option>
+            <option value="256">256 kbps+</option>
+          </select>
+        </label>
+        <label class="filter">
+          <span data-i18n="sortLabel">Ordenar por</span>
+          <select id="f-order">
+            <option value="votes" data-i18n="sortVotes">Mais votadas</option>
+            <option value="clickcount" data-i18n="sortClicks">Mais ouvidas</option>
+            <option value="name" data-i18n="sortName">Nome (A–Z)</option>
+            <option value="bitrate" data-i18n="sortBitrate">Maior bitrate</option>
+          </select>
+        </label>
+        <button class="btn primary" type="submit" data-i18n="searchButton">Buscar rádios</button>
+        <button class="btn ghost" id="clear-filters" type="button" data-i18n="clearButton">Limpar</button>
+      </form>
+
+      <div class="view-tabs" role="tablist" aria-label="Visão da lista">
+        <button class="tab active" id="tab-results" type="button" role="tab" aria-selected="true"><span data-i18n="tabResults">Resultados</span></button>
+        <button class="tab" id="tab-favorites" type="button" role="tab" aria-selected="false"><span data-i18n="tabFavorites">Favoritas</span> <span id="fav-count" class="tab-count">0</span></button>
+        <button class="tab" id="tab-history" type="button" role="tab" aria-selected="false"><span data-i18n="tabHistory">Tocadas recentemente</span> <span id="hist-count" class="tab-count">0</span></button>
+      </div>
+
+      <p id="results-meta" class="results-meta" aria-live="polite"></p>
+      <div id="station-list" class="station-list" aria-live="polite"></div>
+      <div id="list-state" class="list-state" hidden></div>
+      <button id="load-more" class="btn load-more" type="button" hidden data-i18n="loadMore">Carregar mais rádios</button>
+      <p class="credits" data-i18n="credits">Dados: Radio Browser · Mapa © OpenStreetMap/OpenFreeMap · Cidades GeoNames (CC BY) · Contador Abacus</p>
+    </section>
+  </main>
+
+  <footer id="player-bar" class="player-bar">
+    <img id="player-favicon" class="player-favicon" alt="" referrerpolicy="no-referrer" hidden />
+    <div id="player-favicon-fallback" class="player-favicon-fallback" aria-hidden="true"><img src="logo-pin.svg" alt=""></div>
+    <div class="player-info">
+      <strong id="player-title" data-i18n="playerNone">Nenhuma rádio tocando</strong>
+      <span id="player-meta" data-i18n="playerHint">clique numa estação para começar</span>
+      <span id="player-error" class="player-error" role="alert" hidden></span>
+    </div>
+    <div class="player-controls">
+      <button id="player-share" class="icon-btn" type="button" title="Copiar link desta rádio" aria-label="Copiar link desta rádio" disabled>↗</button>
+      <button id="player-fav" class="icon-btn" type="button" title="Favoritar" aria-label="Favoritar esta rádio" disabled>♡</button>
+      <button id="player-play" class="play-btn" type="button" aria-label="Tocar" disabled>▶</button>
+      <button id="player-next" class="icon-btn" type="button" title="Próxima rádio da lista" aria-label="Próxima rádio da lista" disabled>⏭</button>
+      <label class="volume">
+        <span class="volume-label" aria-hidden="true">VOL</span>
+        <input id="player-volume" type="range" min="0" max="1" step="0.05" value="0.8" aria-label="Volume" />
+      </label>
+    </div>
+    <audio id="audio" preload="none"></audio>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

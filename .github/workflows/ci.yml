@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Sintaxe de todos os JS (modulos ES)
+        run: |
+          shopt -s nullglob
+          for f in js/*.js; do
+            echo "== $f"
+            node --input-type=module --check < "$f"
+          done
+      - name: Testes unitarios
+        run: node --test tests/
+      - name: JSON valido (manifest + dados)
+        run: |
+          python3 -m json.tool manifest.webmanifest > /dev/null
+          python3 -m json.tool data/countries.geo.json > /dev/null
+          python3 -m json.tool data/cities/PT.json > /dev/null
+      - name: Smoke test HTTP
+        run: |
+          python3 -m http.server 8940 &
+          sleep 2
+          curl -fs http://localhost:8940/ | grep -q "All Radios in the World"
+          curl -fs http://localhost:8940/js/main.js > /dev/null
+          curl -fs http://localhost:8940/data/cities/PT.json > /dev/null

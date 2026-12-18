@@ -1,0 +1,14 @@
+{
+  "name": "All Radios in the World",
+  "short_name": "All Radios",
+  "description": "Todas as rádios, todos os países, num globo que gira",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#0a0a09",
+  "theme_color": "#0a0a09",
+  "icons": [
+    { "src": "logo-pin.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "logo-pin.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}
